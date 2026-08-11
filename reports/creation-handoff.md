@@ -2,9 +2,9 @@
 
 ## Result
 
-- Skill: `one-click-website-generator` 0.1.0
+- Skill: `one-click-website-generator` 0.1.1
 - Job: turn one short public-site brief into truthful copy, a coherent design direction, working local website code, and a verified preview.
-- Status: locally installed production package; external publication was not requested and was not performed.
+- Status: public production package released through a feature branch and pull request; discovery and isolated installation are verified by the publication workflow.
 
 ## Reference skills studied
 
@@ -34,4 +34,4 @@
 - No provider-backed head-to-head website generation evaluation has been run.
 - No human blind visual or conversion review has been run.
 - Reassess routing and implementation rules after five varied real website jobs.
-- Publishing to GitHub, skills.sh discovery, and isolated remote installation remain `missing evidence` because publication was not authorized.
+- GitHub publication, repository discovery, and isolated installation are operational evidence only; they do not prove website-output quality or business outcomes.
