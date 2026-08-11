@@ -1,0 +1,57 @@
+{
+  "name": "one-click-website-generator",
+  "version": "0.1.0",
+  "owner": "leetimevoyage-web",
+  "updated_at": "2026-08-11",
+  "status": "active",
+  "maturity_tier": "production",
+  "lifecycle_stage": "local",
+  "context_budget_tier": "production",
+  "review_cadence": "after 5 real website runs",
+  "upstream_inspiration": "https://github.com/kostja94/marketing-skills; https://github.com/leonxlnx/taste-skill; https://github.com/joeseesun/qiaomu-website-develop; https://github.com/anygenio/anygen-skills",
+  "target_platforms": [
+    "openai",
+    "claude",
+    "generic",
+    "agent-skills-compatible",
+    "vscode"
+  ],
+  "intent": {
+    "job_to_be_done": "Turn a short business or brand brief into a complete, verified local official website without requiring an external website-generation SaaS.",
+    "target_users": [
+      "founders",
+      "small teams",
+      "creators",
+      "developers operating a self-hosted agent"
+    ],
+    "inputs": [
+      "short website brief",
+      "optional project directory",
+      "optional brand assets and stack preference"
+    ],
+    "outputs": [
+      "working local website",
+      "finished truthful copy",
+      "build and preview instructions",
+      "verification and gap report"
+    ],
+    "exclusions": [
+      "dashboards and admin applications",
+      "backend-only APIs",
+      "knowledge-learning sites",
+      "deployment-only operations",
+      "unapproved external publication"
+    ]
+  },
+  "release_gates": [
+    "prior_art_research",
+    "root_entrypoint_isolation",
+    "validate_skill",
+    "export_skill_ir",
+    "trigger_eval",
+    "truthful_content_boundary",
+    "local_build_verification",
+    "responsive_visual_verification_when_available",
+    "explicit_publication_approval"
+  ]
+}

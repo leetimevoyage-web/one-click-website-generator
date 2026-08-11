@@ -1,0 +1,181 @@
+{
+  "schema_version": "2.0.0-qiaomu-lite",
+  "generated_at": "2026-08-11",
+  "package": {
+    "name": "one-click-website-generator",
+    "version": "0.1.0",
+    "owner": "leetimevoyage-web",
+    "maturity_tier": "production",
+    "lifecycle_stage": "local",
+    "upstream_inspiration": "https://github.com/kostja94/marketing-skills; https://github.com/leonxlnx/taste-skill; https://github.com/joeseesun/qiaomu-website-develop; https://github.com/anygenio/anygen-skills",
+    "upstream_sync": {}
+  },
+  "intent": {
+    "description": "Create a complete local official website from a short brief: turn a company, product, service, event, or personal-brand idea into a truthful website brief, conversion copy, a distinctive visual direction, responsive accessible page code, and a verified local preview. Use for “一键生成官网”, “一句话建站”, “做一个产品官网”, “生成公司官网”, “build a company website”, “product landing page”, “portfolio website”, or requests to generate, implement, and preview a public-facing marketing site. Work in a new folder or an existing web project and preserve its stack and conventions. Do not use for dashboards, admin systems, backend-only APIs, knowledge-learning sites, or deployment-only tasks. Never deploy, bind a domain, create an account, purchase a service, or publish externally without explicit user approval.",
+    "job_to_be_done": "Turn a short business or brand brief into a complete, verified local official website without requiring an external website-generation SaaS.",
+    "target_users": [
+      "founders",
+      "small teams",
+      "creators",
+      "developers operating a self-hosted agent"
+    ],
+    "inputs": [
+      "short website brief",
+      "optional project directory",
+      "optional brand assets and stack preference"
+    ],
+    "outputs": [
+      "working local website",
+      "finished truthful copy",
+      "build and preview instructions",
+      "verification and gap report"
+    ],
+    "exclusions": [
+      "dashboards and admin applications",
+      "backend-only APIs",
+      "knowledge-learning sites",
+      "deployment-only operations",
+      "unapproved external publication"
+    ],
+    "qiaomu_defaults": {}
+  },
+  "triggers": {
+    "should_trigger": [
+      "一句话帮我生成一个产品官网，先在本地预览",
+      "给我的 AI 客服产品做一个完整官网",
+      "在这个现有项目里重做公司官网首页",
+      "做一个响应式的个人品牌官网和作品集网站",
+      "Build and preview a responsive company website for my consulting service",
+      "Generate a complete product landing page with copy and working code"
+    ],
+    "should_not_trigger": [
+      "解释一下公司官网一般有哪些栏目，只给建议",
+      "把这个后台管理系统的 dashboard 做出来",
+      "给现有网站绑定域名，不要改页面",
+      "Deploy the existing website to Vercel only",
+      "设计一个公司 logo，不需要网站",
+      "Build a backend API only; do not build a website"
+    ],
+    "near_neighbor": [
+      "帮我润色官网首页的一段文案，不要写代码",
+      "创建一个交互式知识学习网站，用来读课程",
+      "检查现有官网的 SEO 问题，只输出审计报告"
+    ]
+  },
+  "workflow": {
+    "router_rules": [
+      "Trigger for public-facing company, product, service, campaign, event, creator, portfolio, and personal-brand websites.",
+      "If the user supplies an existing project, edit that project and follow its framework, design system, scripts, and repository instructions.",
+      "For a new simple official website, prefer portable static HTML/CSS/JavaScript. Use a framework only when requested or justified by existing requirements.",
+      "Route knowledge or tutorial site generation to `knowledge-site-creator` when available.",
+      "Route deployment-only, domain, HTTPS, Vercel, or Cloudflare work to `qiaomu-website-develop` when available.",
+      "Do not trigger for app dashboards, admin panels, API-only services, isolated copy edits, logo-only design, or general website advice.",
+      "Treat “上线”“发布”“绑定域名” as separate authorization. Generating a local site does not authorize them."
+    ],
+    "compact_workflow": [
+      "**Normalize the brief.** Extract the site type, audience, core promise, single primary CTA, known proof, required pages, brand constraints, assets, target folder, and requested stack. If facts are missing, make conservative labeled assumptions. Ask at most one question only when the answer would materially change scope or create risk.",
+      "**Inspect the target.** For an existing project, read its local instructions, package scripts, routes, components, assets, analytics, and current changes before editing. Preserve unrelated work. For a new project, choose the smallest stack that can satisfy the brief.",
+      "**Set the website contract.** Write a compact internal contract covering sitemap, section order, factual content, CTA behavior, visual direction, asset plan, technical choice, and acceptance checks. Follow [references/website-contract.md](references/website-contract.md).",
+      "**Implement the complete experience.** Build real page code and finished copy, not a wireframe. Use semantic structure, responsive layouts, keyboard-visible controls, useful metadata, clear CTA states, and truthful proof. Prefer user assets; only generate or fetch imagery when the user permits it and an appropriate tool is available.",
+      "**Verify locally.** Run the project-provided build, lint, type, and test commands that apply. Start a local preview when possible and inspect representative mobile and desktop sizes. Check routes, links, CTA behavior, forms, overflow, console errors, focus states, contrast, and reduced motion. Use [references/quality-gates.md](references/quality-gates.md). Make up to two focused correction passes.",
+      "**Hand off the result.** Report the project path, preview command or URL, pages created, checks run, assumptions, remaining gaps, and deployment readiness. Never claim a check that was not run.",
+      "**Publish only on explicit approval.** If the user separately asks to publish, confirm the intended provider/domain and use the platform's supported deployment workflow. Never place secrets in client code or logs."
+    ],
+    "gate_ladder": [],
+    "output_contract": [
+      "A working local website or a precise explanation of the blocking capability.",
+      "Finished page copy with assumptions visibly separated from verified facts.",
+      "A responsive implementation with a real primary CTA path.",
+      "Build and preview instructions suitable for the chosen stack.",
+      "A verification summary listing passed, failed, and not-run checks.",
+      "A short gap list for missing assets, integrations, legal copy, analytics, or deployment approval."
+    ]
+  },
+  "resources": {
+    "references": [
+      "references/quality-gates.md",
+      "references/website-contract.md"
+    ],
+    "scripts": [],
+    "evals": [
+      "evals/trigger_cases.json"
+    ],
+    "reports": [
+      "reports/creation-handoff.md",
+      "reports/prior-art-research.md",
+      "reports/skill-ir.json",
+      "reports/trigger-eval.json"
+    ]
+  },
+  "portability": {
+    "canonical_format": "agent-skills",
+    "adapter_targets": [
+      "openai",
+      "claude",
+      "generic",
+      "agent-skills-compatible",
+      "vscode"
+    ],
+    "activation": {
+      "mode": "manual-or-description-match",
+      "paths": []
+    },
+    "execution": {
+      "context": "inline",
+      "shell": "optional",
+      "required_capabilities": [
+        "filesystem write for implementation",
+        "project command execution for build verification"
+      ],
+      "optional_capabilities": [
+        "browser preview and screenshots",
+        "image generation or licensed asset search"
+      ]
+    },
+    "trust": {
+      "source_tier": "local",
+      "remote_inline_execution": "forbid",
+      "generated_claims": "user-fact-bound",
+      "external_publication": "explicit-approval-only"
+    },
+    "permissions": {
+      "network": "not required for generation; optional for approved assets, dependency installation, or deployment",
+      "file_write": "only the user-selected project or a clearly named new project directory",
+      "subprocess": "project inspection, dependency installation when justified, local build/test/preview",
+      "interactive": "avoid unless required for an explicitly approved integration or deployment"
+    },
+    "degradation": {
+      "openai": "neutral-source-plus-tools",
+      "claude": "neutral-source-plus-tools",
+      "generic": "neutral-source; host must implement the tool loop",
+      "agent-skills-compatible": "canonical-source",
+      "vscode": "neutral-source-plus-editor-tools"
+    }
+  },
+  "gates": {
+    "scaffold": [
+      "clear audience, offer, primary CTA, and truth boundary",
+      "sitemap and design direction"
+    ],
+    "production": [
+      "working local page code",
+      "responsive mobile and desktop layout",
+      "semantic and keyboard-accessible controls",
+      "honest CTA behavior",
+      "applicable build succeeds",
+      "verification report distinguishes pass, fail, and not run"
+    ],
+    "publication": [
+      "explicit user approval",
+      "target provider and domain confirmed",
+      "secrets remain server-side",
+      "live URL and HTTPS verified"
+    ]
+  },
+  "evidence_boundary": {
+    "generated_reports_are_evidence": true,
+    "planned_work_is_evidence": false,
+    "missing_external_or_human_evidence_label": "missing evidence",
+    "public_claim_policy": "claim only what local validation, install proof, human review, or provider-backed evidence actually supports"
+  }
+}
