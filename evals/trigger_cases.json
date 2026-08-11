@@ -1,0 +1,172 @@
+{
+  "recommended_threshold": 0.34,
+  "description_required_concepts": [
+    "website",
+    "generation",
+    "official_site"
+  ],
+  "positive_concepts": {
+    "website": [
+      "website",
+      "site",
+      "网页",
+      "网站"
+    ],
+    "generation": [
+      "create",
+      "build",
+      "generate",
+      "implement",
+      "生成",
+      "创建",
+      "搭建",
+      "制作",
+      "开发",
+      "重做"
+    ],
+    "official_site": [
+      "official website",
+      "company website",
+      "product website",
+      "marketing site",
+      "landing page",
+      "portfolio website",
+      "官网",
+      "公司网站",
+      "产品网站",
+      "落地页",
+      "个人品牌官网",
+      "作品集网站"
+    ],
+    "local_preview": [
+      "local",
+      "preview",
+      "responsive",
+      "本地",
+      "预览",
+      "响应式"
+    ],
+    "public_brand": [
+      "company",
+      "product",
+      "service",
+      "brand",
+      "portfolio",
+      "公司",
+      "产品",
+      "服务",
+      "品牌",
+      "作品集"
+    ],
+    "deployment": [
+      "deploy",
+      "publish",
+      "domain",
+      "vercel",
+      "cloudflare",
+      "部署",
+      "发布",
+      "上线",
+      "域名"
+    ],
+    "app_ui": [
+      "dashboard",
+      "admin",
+      "后台",
+      "管理系统",
+      "仪表盘"
+    ],
+    "advice": [
+      "advice",
+      "explain",
+      "suggestions",
+      "建议",
+      "解释",
+      "怎么做"
+    ]
+  },
+  "negative_patterns": [
+    "只给建议",
+    "只解释",
+    "不要写代码",
+    "不要生成网站",
+    "部署现有网站",
+    "只部署",
+    "绑定域名",
+    "deploy the existing website",
+    "不需要网站",
+    "知识学习网站",
+    "后台管理系统",
+    "admin dashboard",
+    "backend api only",
+    "just explain",
+    "advice only",
+    "do not build"
+  ],
+  "should_trigger": [
+    {
+      "text": "一句话帮我生成一个产品官网，先在本地预览",
+      "family": "cn_one_sentence_product"
+    },
+    {
+      "text": "给我的 AI 客服产品做一个完整官网",
+      "family": "cn_product_official"
+    },
+    {
+      "text": "在这个现有项目里重做公司官网首页",
+      "family": "cn_existing_project"
+    },
+    {
+      "text": "做一个响应式的个人品牌官网和作品集网站",
+      "family": "cn_personal_brand"
+    },
+    {
+      "text": "Build and preview a responsive company website for my consulting service",
+      "family": "en_company_site"
+    },
+    {
+      "text": "Generate a complete product landing page with copy and working code",
+      "family": "en_product_landing"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "text": "解释一下公司官网一般有哪些栏目，只给建议",
+      "family": "advice_only"
+    },
+    {
+      "text": "把这个后台管理系统的 dashboard 做出来",
+      "family": "admin_app"
+    },
+    {
+      "text": "给现有网站绑定域名，不要改页面",
+      "family": "domain_only"
+    },
+    {
+      "text": "Deploy the existing website to Vercel only",
+      "family": "deploy_only"
+    },
+    {
+      "text": "设计一个公司 logo，不需要网站",
+      "family": "logo_only"
+    },
+    {
+      "text": "Build a backend API only; do not build a website",
+      "family": "backend_only"
+    }
+  ],
+  "near_neighbor": [
+    {
+      "text": "帮我润色官网首页的一段文案，不要写代码",
+      "family": "copy_edit_only"
+    },
+    {
+      "text": "创建一个交互式知识学习网站，用来读课程",
+      "family": "knowledge_site"
+    },
+    {
+      "text": "检查现有官网的 SEO 问题，只输出审计报告",
+      "family": "seo_audit_only"
+    }
+  ]
+}

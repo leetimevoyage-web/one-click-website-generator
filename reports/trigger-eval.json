@@ -1,0 +1,231 @@
+{
+  "ok": true,
+  "threshold": 0.34,
+  "description_concepts": [
+    "app_ui",
+    "deployment",
+    "generation",
+    "local_preview",
+    "official_site",
+    "public_brand",
+    "website"
+  ],
+  "missing_description_concepts": [],
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "false_positive": 0,
+    "false_negative": 0,
+    "pass_rate": 1.0
+  },
+  "failures": [],
+  "results": {
+    "should_trigger": [
+      {
+        "prompt": "一句话帮我生成一个产品官网，先在本地预览",
+        "family": "cn_one_sentence_product",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.8,
+        "matched_concepts": [
+          "generation",
+          "local_preview",
+          "official_site",
+          "public_brand"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "给我的 AI 客服产品做一个完整官网",
+        "family": "cn_product_official",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.4,
+        "matched_concepts": [
+          "official_site",
+          "public_brand"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "在这个现有项目里重做公司官网首页",
+        "family": "cn_existing_project",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.6,
+        "matched_concepts": [
+          "generation",
+          "official_site",
+          "public_brand"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "做一个响应式的个人品牌官网和作品集网站",
+        "family": "cn_personal_brand",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.8,
+        "matched_concepts": [
+          "local_preview",
+          "official_site",
+          "public_brand",
+          "website"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "Build and preview a responsive company website for my consulting service",
+        "family": "en_company_site",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 1.0,
+        "matched_concepts": [
+          "generation",
+          "local_preview",
+          "official_site",
+          "public_brand",
+          "website"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "Generate a complete product landing page with copy and working code",
+        "family": "en_product_landing",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.6,
+        "matched_concepts": [
+          "generation",
+          "official_site",
+          "public_brand"
+        ],
+        "negative_pattern": null
+      }
+    ],
+    "should_not_trigger": [
+      {
+        "prompt": "解释一下公司官网一般有哪些栏目，只给建议",
+        "family": "advice_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.4,
+        "matched_concepts": [
+          "official_site",
+          "public_brand"
+        ],
+        "negative_pattern": "只给建议"
+      },
+      {
+        "prompt": "把这个后台管理系统的 dashboard 做出来",
+        "family": "admin_app",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.2,
+        "matched_concepts": [
+          "app_ui"
+        ],
+        "negative_pattern": "后台管理系统"
+      },
+      {
+        "prompt": "给现有网站绑定域名，不要改页面",
+        "family": "domain_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.4,
+        "matched_concepts": [
+          "deployment",
+          "website"
+        ],
+        "negative_pattern": "绑定域名"
+      },
+      {
+        "prompt": "Deploy the existing website to Vercel only",
+        "family": "deploy_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.4,
+        "matched_concepts": [
+          "deployment",
+          "website"
+        ],
+        "negative_pattern": "deploy the existing website"
+      },
+      {
+        "prompt": "设计一个公司 logo，不需要网站",
+        "family": "logo_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.4,
+        "matched_concepts": [
+          "public_brand",
+          "website"
+        ],
+        "negative_pattern": "不需要网站"
+      },
+      {
+        "prompt": "Build a backend API only; do not build a website",
+        "family": "backend_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.4,
+        "matched_concepts": [
+          "generation",
+          "website"
+        ],
+        "negative_pattern": "backend api only"
+      }
+    ],
+    "near_neighbor": [
+      {
+        "prompt": "帮我润色官网首页的一段文案，不要写代码",
+        "family": "copy_edit_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.2,
+        "matched_concepts": [
+          "official_site"
+        ],
+        "negative_pattern": "不要写代码"
+      },
+      {
+        "prompt": "创建一个交互式知识学习网站，用来读课程",
+        "family": "knowledge_site",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.4,
+        "matched_concepts": [
+          "generation",
+          "website"
+        ],
+        "negative_pattern": "知识学习网站"
+      },
+      {
+        "prompt": "检查现有官网的 SEO 问题，只输出审计报告",
+        "family": "seo_audit_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.2,
+        "matched_concepts": [
+          "official_site"
+        ],
+        "negative_pattern": null
+      }
+    ]
+  }
+}

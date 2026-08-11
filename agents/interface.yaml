@@ -1,0 +1,62 @@
+interface:
+  display_name: "One-click Website Generator"
+  short_description: "Turn one brief into a complete, verified local official website"
+  default_prompt: "Use $one-click-website-generator to turn my short company, product, service, event, portfolio, or personal-brand brief into a truthful, distinctive, responsive official website. Work in the project or folder I provide, infer safe missing details, implement finished copy and page code, run the applicable build checks, preview and inspect mobile plus desktop when tools allow, then report the local path, preview instructions, assumptions, and gaps. Do not publish, bind a domain, create accounts, or use paid external services unless I explicitly approve that separate step."
+  examples:
+    - "一句话帮我生成一个产品官网，先在本地预览"
+    - "给我的 AI 客服产品做一个完整官网"
+    - "在这个现有项目里重做公司官网首页"
+    - "Build and preview a responsive landing page for my new service"
+    - "做个人品牌官网，文案和页面一起生成"
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "claude"
+    - "generic"
+    - "agent-skills-compatible"
+    - "vscode"
+  activation:
+    mode: "manual-or-description-match"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "optional"
+    required_capabilities:
+      - "filesystem write for implementation"
+      - "project command execution for build verification"
+    optional_capabilities:
+      - "browser preview and screenshots"
+      - "image generation or licensed asset search"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    generated_claims: "user-fact-bound"
+    external_publication: "explicit-approval-only"
+  permissions:
+    network: "not required for generation; optional for approved assets, dependency installation, or deployment"
+    file_write: "only the user-selected project or a clearly named new project directory"
+    subprocess: "project inspection, dependency installation when justified, local build/test/preview"
+    interactive: "avoid unless required for an explicitly approved integration or deployment"
+  degradation:
+    openai: "neutral-source-plus-tools"
+    claude: "neutral-source-plus-tools"
+    generic: "neutral-source; host must implement the tool loop"
+    agent-skills-compatible: "canonical-source"
+    vscode: "neutral-source-plus-editor-tools"
+gates:
+  scaffold:
+    - "clear audience, offer, primary CTA, and truth boundary"
+    - "sitemap and design direction"
+  production:
+    - "working local page code"
+    - "responsive mobile and desktop layout"
+    - "semantic and keyboard-accessible controls"
+    - "honest CTA behavior"
+    - "applicable build succeeds"
+    - "verification report distinguishes pass, fail, and not run"
+  publication:
+    - "explicit user approval"
+    - "target provider and domain confirmed"
+    - "secrets remain server-side"
+    - "live URL and HTTPS verified"
